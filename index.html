@@ -95,6 +95,7 @@ header .btn{font-size:14px;padding:10px 16px;box-shadow:none}
 .offer li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
 .cost{font-size:36px;font-weight:900;line-height:1.1;margin-top:6px}
 .cost small{display:block;font-size:14px;font-weight:600}
+.usd{font-size:.5em;font-weight:700;opacity:.7;letter-spacing:0;white-space:nowrap}.pack .usd,.trial .usd{font-size:.8em}.fxnote{text-align:center;font-size:14px;opacity:.75;margin:14px auto 0;max-width:560px;line-height:1.4}
 .pack{margin-top:12px;padding:10px 14px;background:rgba(240,192,47,.4);border-radius:12px;font-weight:800;font-size:17px;line-height:1.25}.pack small{display:block;margin-top:2px;font-weight:600;font-size:13px}
 .offer .btn{margin-top:auto;text-align:center}
 /* подбор */
@@ -562,7 +563,7 @@ header .btn{box-shadow:none;padding:10px 18px}
   <h2>Занятия</h2>
   <p class="lead">Онлайн, для взрослых. Подбираю программу под ваш уровень и цель.</p>
   <div class="paper trial show">
-    <div><h3>Пробный урок — 1000&nbsp;₽</h3><p>Познакомимся и поймём, с чего вам начать.</p></div>
+    <div><h3>Пробный урок — 1000&nbsp;₽ <span class="usd">≈&nbsp;$12</span></h3><p>Познакомимся и поймём, с чего вам начать.</p></div>
     <a class="btn red" data-msg="Здравствуйте! Хочу записаться на пробный урок." href="#">Записаться на пробный</a>
   </div>
   <div class="offers">
@@ -570,18 +571,19 @@ header .btn{box-shadow:none;padding:10px 18px}
       <h3>Индивидуальные</h3>
       <p>Один на один, в вашем темпе.</p>
       <ul><li>Программа под вашу цель</li><li>Всё время урока ваше</li><li>Интерактивные материалы после занятия</li></ul>
-      <p class="cost">2500 ₽<small>за занятие, 1 час</small></p>
+      <p class="cost">2500 ₽ <span class="usd">≈&nbsp;$30</span><small>за занятие, 1 час</small></p>
       <a class="btn" data-msg="Здравствуйте! Хочу записаться на индивидуальные занятия." href="#">Записаться</a>
     </article>
     <article class="paper offer show">
       <h3>В группе</h3>
       <p>Учиться вместе веселее и смелее.</p>
       <ul><li>Не больше 4 человек в группе</li><li>Новые группы — только на уровне A1</li><li>Разговорная практика друг с другом</li><li>Правило разбираем, потом сразу говорим</li><li>Интерактивные материалы после занятия</li></ul>
-      <p class="cost">1300 ₽<small>за занятие в группе</small></p>
-      <p class="pack">Пакет: 8 занятий в месяц — 10&nbsp;400 ₽<small>1300 ₽ × 8</small></p>
+      <p class="cost">1300 ₽ <span class="usd">≈&nbsp;$16</span><small>за занятие в группе</small></p>
+      <p class="pack">Пакет: 8 занятий в месяц — 10&nbsp;400 ₽ <span class="usd">≈&nbsp;$125</span><small>1300 ₽ × 8</small></p>
       <a class="btn" data-msg="Здравствуйте! Хочу записаться в группу." href="#">Записаться</a>
     </article>
   </div>
+  <p class="fxnote">Цены в долларах — ориентир по курсу Центробанка на 16.12.2026 (1&nbsp;$ ≈ 83,4&nbsp;₽). Основная цена — в рублях.</p>
   <div class="paper quiz show" id="pick"></div>
 </div></section>
 
@@ -736,7 +738,7 @@ header .btn{box-shadow:none;padding:10px 18px}
 
 <section class="faq" id="faq"><div class="wrap show">
   <h2>Частые вопросы</h2>
-  <details class="paper"><summary>Есть ли пробный урок?</summary><p>Есть, он стоит 1000 ₽.</p></details>
+  <details class="paper"><summary>Есть ли пробный урок?</summary><p>Есть, он стоит 1000 ₽ (≈&nbsp;$12).</p></details>
   <details class="paper"><summary>Сколько человек в группе?</summary><p>Не больше 4.</p></details>
   <details class="paper"><summary>Можно в группу, если A1 пройден в другом месте?</summary><p>Группы набираю только на уровне A1. На A2 и B1 идут дальше те, кто начал A1 со мной, поэтому новых учеников в эти группы не принимаю. Для вас есть индивидуальные занятия.</p></details>
   <details class="paper"><summary>Как оплатить из России?</summary><p>Переводом на российский счёт. Я отправляю вам чек.</p></details>
