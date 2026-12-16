@@ -921,6 +921,53 @@ tap.addEventListener('click',e=>{
     setTimeout(()=>el.remove(),1600)}
 })})();
 </script>
+
+<div id="consent" hidden role="dialog" aria-label="Счётчик посещений и cookie">
+  <p>Чтобы понимать, что на сайте полезно, я могу включить счётчик посещений (Google Analytics). Он использует cookie и работает только с вашего согласия. Имена и переписка ему не передаются. <a href="politika.html">Подробнее</a></p>
+  <div><button type="button" id="c-yes">Принять</button><button type="button" id="c-no">Отказаться</button></div>
+</div>
+<style>
+#consent{position:fixed;z-index:70;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));max-width:680px;margin:0 auto;background:#e6dbc3;color:#2a2522;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:14px;line-height:1.45}
+#consent[hidden]{display:none}
+#consent a{color:#b3283a;font-weight:800}
+#consent div{display:flex;gap:10px;margin-top:12px}
+#consent button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:#f0c02f;color:#2a2522}
+#consent button#c-no{background:#d6cbb1}
+</style>
+<script>
+/* Google Analytics: включается только с номером счётчика и только после «Принять».
+   Номер вставляется сюда одной строкой; пока стоит заглушка, на сайте ничего не меняется. */
+(()=>{
+const GA='G-N3GQEL9M8S',KEY='ts-analytics';
+if(!/^G-[A-Z0-9]{6,}$/.test(GA)||GA==='G-XXXXXXXXXX')return;
+const box=document.getElementById('consent');
+const ev=(n,p)=>{if(window.gtag)gtag('event',n,p||{})};
+function watch(){
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-msg],[data-go],a[href*="instagram.com"],a[href="#pick"],#more');if(!a)return;
+    if(a.dataset.msg)ev('telegram_click',{button:(a.textContent||'').trim().slice(0,40)});
+    else if(a.dataset.go)ev('demo_open',{demo:a.dataset.go});
+    else if(a.matches('a[href*="instagram.com"]'))ev('instagram_click');
+    else if(a.matches('a[href="#pick"]'))ev('pick_click');
+    else if(a.id==='more')ev('reviews_more');
+  },true);
+  const seen={'lessons':'view_prices','reviews':'view_reviews'};
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ev(seen[x.target.id]);io.unobserve(x.target)}}),{threshold:.25});
+  Object.keys(seen).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+}
+function start(){
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());
+  gtag('config',GA,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+  watch();
+}
+function choose(v){try{localStorage.setItem(KEY,v)}catch(e){}box.hidden=true;if(v==='yes')start()}
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved==='yes')start();
+else if(saved!=='no'){box.hidden=false;document.getElementById('c-yes').onclick=()=>choose('yes');document.getElementById('c-no').onclick=()=>choose('no')}
+})();
+</script>
 <script>
 /* закреплённая кнопка: видна после первого экрана, прячется рядом с ценами и финалом */
 (function(){
